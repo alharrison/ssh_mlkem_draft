@@ -130,7 +130,8 @@ The client sends SSH_MSG_KEX_KEM_INIT with the following structure:
     byte      SSH_MSG_KEX_KEM_INIT
     string    C_INIT
 
-where C_INIT is the ephemeral client ML-KEM public key (C_PK). C_PK represents the public key 'pk' of the client's KeyGen.
+where C_INIT is the ephemeral client ML-KEM public key (C_PK). C_PK represents the public key 'pk' of the client's KeyGen. 
+The server MUST check that the length of the C_INIT is the expected length of the negotiated ML-KEM variant and also MUST perform the encapsulation key checks defined in Section 7.2 of [FIPS203]. If any of these checks fail, it MUST abort using a disconnect message (SSH_MSG_DISCONNECT) with a SSH_DISCONNECT_KEY_EXCHANGE_FAILED as the reason.
 
 The server sends SSH_MSG_KEX_KEM_REPLY with the following structure:
 
